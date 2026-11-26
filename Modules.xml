@@ -88,6 +88,8 @@
 			<RemoveFiles Path="eastwind/.env.postgres"/>
 			<RemoveFiles Path="eastwind/.env.sqlserver"/>
 			<RemoveFiles Path="eastwind/.env.swpostgres"/>
+			<!-- ...and their entries in the F5 environment picker, marked off before "live" so it stays valid JSON. -->
+			<RemoveLine Path=".vscode/launch.json" From="//Start Port" To="//End Port"/>
 			<RemoveLine Path="AGENTS.md" From="## The port ledger" To="`Modules.xml`, which removes code at scaffold time."/>
 
 			<!--

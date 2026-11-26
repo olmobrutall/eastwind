@@ -161,6 +161,17 @@
 			"options": { "cwd": "${workspaceFolder}" },
 			"problemMatcher": [],
 			"group": "build"
+		},
+		{
+			// altea-upgrade has no committed bin/ bundle (unlike altea-clone / altea-simplify): it runs from
+			// its tsc output. preLaunchTask for the "altea-upgrade" launch configuration.
+			"label": "build altea-upgrade",
+			"detail": "Compiles the altea-upgrade CLI (and altea-cli-utils) to dist.",
+			"type": "shell",
+			"command": "pnpm --filter @altea/altea-upgrade build",
+			"options": { "cwd": "${workspaceFolder}" },
+			"problemMatcher": "$tsc",
+			"group": "build"
 		}
 	],
 	// Same shape as launch.json's — tasks and launch configurations do not share an `inputs` list.

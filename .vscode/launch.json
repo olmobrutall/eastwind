@@ -54,6 +54,25 @@
             ]
         },
         {
+            // Applies altea's pending SOURCE upgrades (altea/cli/altea-upgrade/upgrades), one at a time:
+            // needs a CLEAN git tree, asks you to review each diff, then commits it; AlteaUpgrade.txt at the
+            // root records what ran. Unlike altea-clone / altea-simplify it has no committed bin/ bundle,
+            // so it runs from its tsc output, built by the preLaunchTask.
+            "type": "node",
+            "request": "launch",
+            "name": "altea-upgrade",
+            "preLaunchTask": "build altea-upgrade",
+            "cwd": "${workspaceFolder}",
+            "program": "${workspaceFolder}/altea/cli/altea-upgrade/dist/main.js",
+            "outFiles": [
+                "${workspaceFolder}/altea/cli/**/dist/**/*.js"
+            ],
+            "console": "integratedTerminal",
+            "skipFiles": [
+                "<node_internals>/**"
+            ]
+        },
+        {
             "type": "node",
             "request": "launch",
             "name": "eastwind API server",
@@ -166,6 +185,10 @@
             "id": "eastwindEnv",
             "type": "pickString",
             "description": "eastwind — which environment to run as (eastwind/.env.*, read as EASTWIND_DB)",
+            //
+            // The port-era options sit between two marker comments, BEFORE "live" so the last of them ends in
+            // a comma: the Port module in Modules.xml deletes the marked span on a fresh clone, leaving valid
+            // JSON behind. Keep the markers on their own lines.
             "options": [
                 {
                     "label": "local — what the local stack serves, and what the Playwright suite drives",
@@ -179,10 +202,7 @@
                     "label": "test — staging / QA",
                     "value": "test"
                 },
-                {
-                    "label": "live — production",
-                    "value": "live"
-                },
+                //Start Port
                 {
                     "label": "postgres — port-era PostgreSQL database",
                     "value": "postgres"
@@ -194,6 +214,11 @@
                 {
                     "label": "swpostgres — a Signum Southwind database, read through legacyMode",
                     "value": "swpostgres"
+                },
+                //End Port
+                {
+                    "label": "live — production",
+                    "value": "live"
                 }
             ],
             "default": "local"

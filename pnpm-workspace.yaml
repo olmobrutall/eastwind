@@ -73,6 +73,8 @@ allowBuilds:
   # `pnpm install` fail with ERR_PNPM_IGNORED_BUILDS in a fresh checkout — which is what a cloned
   # project is.
   "@parcel/watcher": false
+  kerberos: false
+  msnodesqlv8: false
 # The root package.json was removed on the test-tiers refactor, so shared build tooling /
 # type packages are declared inside workspace packages instead:
 #   @types/node -> altea/altea (+ altea/quote-transformer-test)
