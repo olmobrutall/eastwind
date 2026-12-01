@@ -1,4 +1,4 @@
-import { overrideImplementedBy } from "@altea/altea/data/decorators";
+import { implementedBy } from "@altea/altea/data/decorators";
 import { getOrCreateTypeInfo, renameSymbolContainer, setLegacyMode } from "@altea/altea/data/reflection";
 import { setLegacyPropertyPaths } from "@altea/altea/data/propertyRoute";
 import { useLegacyWordNames } from "@altea/altea-office-template/data/OfficeTemplate";
@@ -84,28 +84,28 @@ export namespace EntityOverrides {
             uwc.claims["Employee"] = (user as UserEntity).mixin(UserEmployeeMixin).employee ?? null;
         });
 
-        overrideImplementedBy(VisualTipConsumedEntity, v => v.user, () => [UserEntity]);
-        overrideImplementedBy(SystemEventLogEntity, s => s.user, () => [UserEntity]);
-        overrideImplementedBy(ChangeLogViewLogEntity, c => c.user, () => [UserEntity]);
+        VisualTipConsumedEntity.decorateField(v => v.user, implementedBy(() => [UserEntity]));
+        SystemEventLogEntity.decorateField(s => s.user, implementedBy(() => [UserEntity]));
+        ChangeLogViewLogEntity.decorateField(c => c.user, implementedBy(() => [UserEntity]));
 
-        overrideImplementedBy(AzureADRoleMappingEntity, a => a.configuration, () => [ApplicationConfigurationEntity]);
-        overrideImplementedBy(OpenIDRoleMappingEntity, o => o.configuration, () => [ApplicationConfigurationEntity]);
-        overrideImplementedBy(WindowsADRoleMappingEntity, w => w.configuration, () => [ApplicationConfigurationEntity]);
+        AzureADRoleMappingEntity.decorateField(a => a.configuration, implementedBy(() => [ApplicationConfigurationEntity]));
+        OpenIDRoleMappingEntity.decorateField(o => o.configuration, implementedBy(() => [ApplicationConfigurationEntity]));
+        WindowsADRoleMappingEntity.decorateField(w => w.configuration, implementedBy(() => [ApplicationConfigurationEntity]));
 
         if (legacyMode)//LegacyEmailAttachments
-            overrideImplementedBy(EmailTemplateEntity_Attachment, a => a.attachment, () => [ImageAttachmentEntity]);
+            EmailTemplateEntity_Attachment.decorateField(a => a.attachment, implementedBy(() => [ImageAttachmentEntity]));
 
-        overrideImplementedBy(ProcessEntity, p => p.data, () => [
+        ProcessEntity.decorateField(p => p.data, implementedBy(() => [
             PackageEntity,
             PackageOperationEntity,
             EmailPackageEntity,
             AutoconfigureNeuralNetworkEntity,
             PredictorEntity,
-        ]);
-        overrideImplementedBy(ProcessExceptionLineEntity, l => l.line, () => [PackageLineEntity]);
+        ]));
+        ProcessExceptionLineEntity.decorateField(l => l.line, implementedBy(() => [PackageLineEntity]));
 
-        overrideImplementedBy(PredictorEntity, p => p.user, () => [UserEntity]);
-        overrideImplementedBy(PredictorEntity, p => p.algorithmSettings, () => [NeuralNetworkSettingsEntity]);
+        PredictorEntity.decorateField(p => p.user, implementedBy(() => [UserEntity]));
+        PredictorEntity.decorateField(p => p.algorithmSettings, implementedBy(() => [NeuralNetworkSettingsEntity]));
 
         if (!legacyMode)
             ProcessSchedulerBridgeOverrides.overrideTaskImplementations([
@@ -114,35 +114,35 @@ export namespace EntityOverrides {
                 SendNotificationEmailTaskEntity,
             ]);
 
-        overrideImplementedBy(EmailSenderConfigurationEntity, e => e.service, () => [
+        EmailSenderConfigurationEntity.decorateField(e => e.service, implementedBy(() => [
             SmtpEmailServiceEntity,
             ...(legacyMode ? [] : [ExchangeWebServiceEmailServiceEntity]),
             MicrosoftGraphEmailServiceEntity,
-        ]);
+        ]));
 
         if (!legacyMode)
-            overrideImplementedBy(EmailReceptionConfigurationEntity, e => e.service, () => [
+            EmailReceptionConfigurationEntity.decorateField(e => e.service, implementedBy(() => [
                 Pop3EmailReceptionServiceEntity,
-            ]);
+            ]));
 
-        overrideImplementedBy(ExceptionEntity, e => e.user, () => [UserEntity]);
-        overrideImplementedBy(OperationLogEntity, o => o.user, () => [UserEntity]);
-        overrideImplementedBy(RestLogEntity, r => r.user, () => [UserEntity]);
-        overrideImplementedBy(ViewLogEntity, v => v.user, () => [UserEntity]);
-        overrideImplementedBy(AlertEntity, a => a.createdBy, () => [UserEntity]);
-        overrideImplementedBy(AlertEntity, a => a.recipient, () => [UserEntity]);
-        overrideImplementedBy(AlertEntity, a => a.attendedBy, () => [UserEntity]);
-        overrideImplementedBy(NoteEntity, n => n.createdBy, () => [UserEntity]);
-        overrideImplementedBy(DynamicSqlMigrationEntity, d => d.createdBy, () => [UserEntity]);
-        overrideImplementedBy(DynamicSqlMigrationEntity, d => d.executedBy, () => [UserEntity]);
-        overrideImplementedBy(ProcessEntity, p => p.user, () => [UserEntity]);
-        overrideImplementedBy(ScheduledTaskEntity, s => s.user, () => [UserEntity]);
-        overrideImplementedBy(ScheduledTaskLogEntity, s => s.user, () => [UserEntity]);
-        overrideImplementedBy(CaseTagEntity, c => c.createdBy, () => [UserEntity]);
+        ExceptionEntity.decorateField(e => e.user, implementedBy(() => [UserEntity]));
+        OperationLogEntity.decorateField(o => o.user, implementedBy(() => [UserEntity]));
+        RestLogEntity.decorateField(r => r.user, implementedBy(() => [UserEntity]));
+        ViewLogEntity.decorateField(v => v.user, implementedBy(() => [UserEntity]));
+        AlertEntity.decorateField(a => a.createdBy, implementedBy(() => [UserEntity]));
+        AlertEntity.decorateField(a => a.recipient, implementedBy(() => [UserEntity]));
+        AlertEntity.decorateField(a => a.attendedBy, implementedBy(() => [UserEntity]));
+        NoteEntity.decorateField(n => n.createdBy, implementedBy(() => [UserEntity]));
+        DynamicSqlMigrationEntity.decorateField(d => d.createdBy, implementedBy(() => [UserEntity]));
+        DynamicSqlMigrationEntity.decorateField(d => d.executedBy, implementedBy(() => [UserEntity]));
+        ProcessEntity.decorateField(p => p.user, implementedBy(() => [UserEntity]));
+        ScheduledTaskEntity.decorateField(s => s.user, implementedBy(() => [UserEntity]));
+        ScheduledTaskLogEntity.decorateField(s => s.user, implementedBy(() => [UserEntity]));
+        CaseTagEntity.decorateField(c => c.createdBy, implementedBy(() => [UserEntity]));
 
-        overrideImplementedBy(CachedQueryEntity_UserAsset, c => c.userAsset, () => [UserQueryEntity, UserChartEntity]);
+        CachedQueryEntity_UserAsset.decorateField(c => c.userAsset, implementedBy(() => [UserQueryEntity, UserChartEntity]));
 
-        overrideImplementedBy(DashboardEntity_Part, d => d.content, () => [
+        DashboardEntity_Part.decorateField(d => d.content, implementedBy(() => [
             ...(legacyMode ? [] : [
                 TextPartEntity,
                 ImagePartEntity,
@@ -156,9 +156,9 @@ export namespace EntityOverrides {
             UserChartPartEntity,
             CombinedUserChartPartEntity,
             ToolbarMenuPartEntity,
-        ]);
+        ]));
 
-        overrideImplementedBy(ToolbarElementBaseEntity, t => t.content, () => [
+        ToolbarElementBaseEntity.decorateField(t => t.content, implementedBy(() => [
             QueryEntity,
             PermissionSymbol,
             ToolbarEntity,
@@ -168,6 +168,6 @@ export namespace EntityOverrides {
             UserChartEntity,
             DashboardEntity,
             WorkflowEntity,
-        ]);
+        ]));
     }
 }
