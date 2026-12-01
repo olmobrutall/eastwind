@@ -69,14 +69,14 @@ export namespace EntityOverrides {
             setLegacyPropertyPaths(true);
         }//LegacySymbolNames
 
-        if (!legacyMode)
+        if (!legacyMode)//EmailReceptionMixin
             MixinDeclarations.register(EmailMessageEntity, EmailReceptionMixin);
         MixinDeclarations.register(EmailMessageEntity, EmailMessagePackageMixin);
         MixinDeclarations.register(OperationLogEntity, DiffLogMixin);
         MixinDeclarations.register(BigStringEmbedded, BigStringMixin);
-        if (!legacyMode)
+        if (!legacyMode)//DynamicIsolationMixin
             MixinDeclarations.register(DynamicTypeEntity, DynamicIsolationMixin);
-        if (!legacyMode)
+        if (!legacyMode)//CaseActivityMixin
             MixinDeclarations.register(EmailMessageEntity, CaseActivityMixin);
         MixinDeclarations.register(UserEntity, UserEmployeeMixin);
 
@@ -107,7 +107,7 @@ export namespace EntityOverrides {
         PredictorEntity.decorateField(p => p.user, implementedBy(() => [UserEntity]));
         PredictorEntity.decorateField(p => p.algorithmSettings, implementedBy(() => [NeuralNetworkSettingsEntity]));
 
-        if (!legacyMode)
+        if (!legacyMode)//ProcessSchedulerBridge
             ProcessSchedulerBridgeOverrides.overrideTaskImplementations([
                 SimpleTaskSymbol,
                 EmailReceptionConfigurationEntity,
@@ -120,7 +120,7 @@ export namespace EntityOverrides {
             MicrosoftGraphEmailServiceEntity,
         ]));
 
-        if (!legacyMode)
+        if (!legacyMode)//EmailReceptionServices
             EmailReceptionConfigurationEntity.decorateField(e => e.service, implementedBy(() => [
                 Pop3EmailReceptionServiceEntity,
             ]));

@@ -152,10 +152,10 @@ export function startFull(routes: RouteObject[], legacyMode = false): void {
 
     // The extra SENDER / reception service editors — each is one `cb.configure(T).withView(…)`, which is
     // also what registers the type so the polymorphic `service` picker can offer it.
-    if (!legacyMode)
+    if (!legacyMode)//MailingExchangeWS
         MailingExchangeWSClient.start(cb);
     MailingMicrosoftGraphClient.start(cb);
-    if (!legacyMode)
+    if (!legacyMode)//MailingPop3
         MailingPop3Client.start(cb);
     // AFTER MailingClient: its extra tab is an `overrideView` on the EntitySettings that call registers.
     if (!legacyMode)

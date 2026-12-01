@@ -508,9 +508,9 @@
 
 		<Module Name="UserQuery" DependsOn="UserAssets">
 			<RemovePackageReference Name="@altea/altea-user-queries"/>
-			<RemoveLine Path="eastwind/app/starter.server.ts" Line="import { UserQueriesLogic } from &quot;@altea/altea-user-queries/server/UserQueriesLogic&quot;;"/>
+			<RemoveLine Path="eastwind/app/starter.server.ts" Line="import { UserQueryLogic } from &quot;@altea/altea-user-queries/server/UserQueryLogic&quot;;"/>
 			<RemoveLine Path="eastwind/app/starter.server.ts" Line="import { UserQueryEntity } from &quot;@altea/altea-user-queries/data/UserQuery&quot;;"/>
-			<RemoveLine Path="eastwind/app/starter.server.ts" From="// The user assets, and the row-level owner scoping" To="UserQueriesLogic.registerRoleTypeCondition(EastwindTypeCondition.RoleEntities);//UserQuery"/>
+			<RemoveLine Path="eastwind/app/starter.server.ts" From="// The user assets, and the row-level owner scoping" To="UserQueryLogic.registerRoleTypeCondition(EastwindTypeCondition.RoleEntities);//UserQuery"/>
 			<RemoveSpanInLines DependsOn="ViewLog" Path="eastwind/app/starter.server.ts" Span="UserQueryEntity,"/>
 			<RemoveLine Path="eastwind/app/MainAdmin.client.ts" Line="import { UserQueriesClient } from &quot;@altea/altea-user-queries/client/UserQueriesClient&quot;;"/>
 			<RemoveLine Path="eastwind/app/MainAdmin.client.ts" Line="UserQueriesClient.start(cb);"/>
@@ -644,7 +644,7 @@
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" From="import { ProcessEntity, ProcessExceptionLineEntity }" To="import { PackageEntity, PackageOperationEntity, PackageLineEntity }"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="import { ProcessSchedulerBridgeOverrides } from &quot;@altea/altea-processes/data/ProcessSchedulerBridge&quot;;"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" From="ProcessEntity.decorateField(p => p.data, implementedBy(() => [" To="ProcessExceptionLineEntity.decorateField(l => l.line, implementedBy(() => [PackageLineEntity]));"/>
-			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" From="ProcessSchedulerBridgeOverrides.overrideTaskImplementations([" To="]);"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" From="if (!legacyMode)//ProcessSchedulerBridge" To="]);"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="ProcessEntity.decorateField(p =&gt; p.user, implementedBy(() =&gt; [UserEntity]));"/>
 			<RemoveLine Path="eastwind/terminal/UserAssets.xml" Line="&lt;ToolbarElement Type=&quot;Item&quot; Label=&quot;Processes Panel&quot; IconName=&quot;fas fa-cogs&quot; IconColor=&quot;#9b6bcc&quot; Content=&quot;ProcessPermission.ViewProcessPanel&quot; Url=&quot;~/processes/view&quot; />"/>
 		</Module>
@@ -688,11 +688,11 @@
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="import { EmailMessagePackageMixin } from &quot;@altea/altea-email/data/EmailPackage&quot;;"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="import { EmailPackageEntity } from &quot;@altea/altea-email/data/EmailPackage&quot;;"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="import { EmailMessageEntity } from &quot;@altea/altea-email/data/EmailMessage&quot;;"/>
-			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="MixinDeclarations.register(EmailMessageEntity, EmailReceptionMixin);"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" From="if (!legacyMode)//EmailReceptionMixin" To="MixinDeclarations.register(EmailMessageEntity, EmailReceptionMixin);"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="MixinDeclarations.register(EmailMessageEntity, EmailMessagePackageMixin);"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="EmailPackageEntity,"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" From="EmailSenderConfigurationEntity.decorateField(e => e.service, implementedBy(() => [" To="]));"/>
-			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" From="EmailReceptionConfigurationEntity.decorateField(e => e.service, implementedBy(() => [" To="]));"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" From="if (!legacyMode)//EmailReceptionServices" To="]));"/>
 			<!-- The legacy-only attachment list and its guard: both are this module's. -->
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" From="if (legacyMode)//LegacyEmailAttachments" To="EmailTemplateEntity_Attachment.decorateField("/>
 			<!-- The mail settings on the configuration row, and the two seeds that fill them. -->
@@ -717,7 +717,7 @@
 			<RemoveLine Path="eastwind/app/starter.server.ts" Line="import { MailingExchangeWSLogic } from &quot;@altea/altea-mailing-exchange/server/MailingExchangeWSLogic&quot;;"/>
 			<RemoveLine Path="eastwind/app/starter.server.ts" From="// The extra SENDER services. Each contributes one service TABLE" To="}//MailingExchangeWS"/>
 			<RemoveLine Path="eastwind/app/MainAdmin.client.ts" Line="import { MailingExchangeWSClient } from &quot;@altea/altea-mailing-exchange/client/MailingExchangeWSClient&quot;;"/>
-			<RemoveLine Path="eastwind/app/MainAdmin.client.ts" Line="MailingExchangeWSClient.start(cb);"/>
+			<RemoveLine Path="eastwind/app/MainAdmin.client.ts" From="if (!legacyMode)//MailingExchangeWS" To="MailingExchangeWSClient.start(cb);"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="import { ExchangeWebServiceEmailServiceEntity } from &quot;@altea/altea-mailing-exchange/data/MailingExchangeWS&quot;;"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="...(legacyMode ? [] : [ExchangeWebServiceEmailServiceEntity]),"/>
 		</Module>
@@ -741,7 +741,7 @@
 			<RemoveLine Path="eastwind/app/starter.server.ts" Line="import { Pop3ConfigurationLogic } from &quot;@altea/altea-mailing-pop3/server/Pop3ConfigurationLogic&quot;;"/>
 			<RemoveLine Path="eastwind/app/starter.server.ts" From="// The INBOUND half." To="}//MailingReception"/>
 			<RemoveLine Path="eastwind/app/MainAdmin.client.ts" Line="import { MailingPop3Client } from &quot;@altea/altea-mailing-pop3/client/MailingPop3Client&quot;;"/>
-			<RemoveLine Path="eastwind/app/MainAdmin.client.ts" Line="MailingPop3Client.start(cb);"/>
+			<RemoveLine Path="eastwind/app/MainAdmin.client.ts" From="if (!legacyMode)//MailingPop3" To="MailingPop3Client.start(cb);"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="import { Pop3EmailReceptionServiceEntity } from &quot;@altea/altea-mailing-pop3/data/MailingPop3&quot;;"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="Pop3EmailReceptionServiceEntity,"/>
 		</Module>
@@ -1034,7 +1034,7 @@
 			<RemoveLine Path="eastwind/app/MainAdmin.client.ts" From="// Load-bearing beyond its own editors" To="DynamicClient.start(cb);"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="import { DynamicIsolationMixin } from &quot;@altea/altea-dynamic/data/DynamicIsolation&quot;;"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="import { DynamicTypeEntity } from &quot;@altea/altea-dynamic/data/DynamicType&quot;;"/>
-			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="MixinDeclarations.register(DynamicTypeEntity, DynamicIsolationMixin);"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" From="if (!legacyMode)//DynamicIsolationMixin" To="MixinDeclarations.register(DynamicTypeEntity, DynamicIsolationMixin);"/>
 			<RemoveLine Path="eastwind/terminal/UserAssets.xml" Line="&lt;ToolbarElement Type=&quot;Item&quot; Label=&quot;Dynamic Panel&quot; IconName=&quot;fas fa-arrows-alt&quot; IconColor=&quot;#9b6bcc&quot; Content=&quot;EvalPanelPermission.ViewDynamicPanel&quot; Url=&quot;~/dynamic/panel&quot; />"/>
 		</Module>
 
@@ -1051,7 +1051,7 @@
 			<RemoveLine Path="eastwind/app/MainAdmin.client.ts" From="// eastwind declares CaseActivityMixin on EmailMessageEntity" To="WorkflowClient.overrideCaseActivityMixinView(EmailMessageEntity, a => a.target);//Workflow"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="import { WorkflowEntity } from &quot;@altea/altea-workflow/data/Workflow&quot;;"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="import { CaseActivityMixin } from &quot;@altea/altea-workflow/data/CaseActivity&quot;;"/>
-			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="MixinDeclarations.register(EmailMessageEntity, CaseActivityMixin);"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" From="if (!legacyMode)//CaseActivityMixin" To="MixinDeclarations.register(EmailMessageEntity, CaseActivityMixin);"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="WorkflowEntity,"/>
 			<RemoveLine Path="eastwind/app/globals/ApplicationConfiguration.data.ts" Line="workflow: WorkflowConfigurationEmbedded;"/>
 			<RemoveLine Path="eastwind/app/globals/ApplicationConfiguration.data.ts" Line="import { WorkflowConfigurationEmbedded } from &quot;@altea/altea-workflow/data/Workflow&quot;;"/>
@@ -1180,6 +1180,7 @@
 
 			<!-- ==== MainAdmin.client.ts ==== -->
 			<RemoveLine Path="eastwind/app/MainAdmin.client.ts" Line="if (!legacyMode)"/>
+			<RemoveLine Path="eastwind/app/MainAdmin.client.ts" Contains="if (!legacyMode)//"/>
 			<RemoveSpanInLines Path="eastwind/app/MainAdmin.client.ts" Span=", legacyMode = false"/>
 			<RemoveSpanInLines Path="eastwind/app/MainAdmin.client.ts" Span="legacyMode ? false : "/>
 
@@ -1196,7 +1197,7 @@
 
 			<!-- ==== entityOverrides.data.ts ==== -->
 			<!-- Five single-statement guards: dropping the "if" line leaves the statement unconditional. -->
-			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="if (!legacyMode)"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Contains="if (!legacyMode)//"/>
 			<RemoveSpanInLines Path="eastwind/app/entityOverrides.data.ts" Span=", renameSymbolContainer, setLegacyMode"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="import { useLegacyWordNames } from &quot;@altea/altea-office-template/data/OfficeTemplate&quot;;"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="import { setLegacyPropertyPaths } from &quot;@altea/altea/data/propertyRoute&quot;;"/>

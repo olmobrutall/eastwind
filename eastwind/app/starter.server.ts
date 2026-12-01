@@ -34,7 +34,7 @@ import { TypeConditionLogic } from "@altea/altea-auth/server/TypeConditionLogic"
 import { UserEntity } from "@altea/altea-auth/data/User";
 import { UserHolder } from "@altea/altea/server/userHolder";
 import { ProfilerLogic } from "@altea/altea-profiler/server/ProfilerLogic";
-import { UserQueriesLogic } from "@altea/altea-user-queries/server/UserQueriesLogic";
+import { UserQueryLogic } from "@altea/altea-user-queries/server/UserQueryLogic";
 import { ChartLogic } from "@altea/altea-chart/server/ChartLogic";
 import { ColorPaletteLogic } from "@altea/altea-chart/server/ColorPaletteLogic";
 import { UserChartLogic } from "@altea/altea-chart/server/UserChartLogic";
@@ -307,9 +307,9 @@ export namespace Starter {
 
         // The user assets, and the row-level owner scoping on each: a role whose rule uses these
         // conditions sees only its own + the shared/global assets.
-        UserQueriesLogic.start(sb);
-        UserQueriesLogic.registerUserTypeCondition(EastwindTypeCondition.UserEntities);
-        UserQueriesLogic.registerRoleTypeCondition(EastwindTypeCondition.RoleEntities);//UserQuery
+        UserQueryLogic.start(sb);
+        UserQueryLogic.registerUserTypeCondition(EastwindTypeCondition.UserEntities);
+        UserQueryLogic.registerRoleTypeCondition(EastwindTypeCondition.RoleEntities);//UserQuery
 
         UserChartLogic.start(sb);
         UserChartLogic.registerUserTypeCondition(EastwindTypeCondition.UserEntities);
