@@ -403,7 +403,7 @@
 			<RemoveLine Path="eastwind/app/MainPublic.client.tsx" Line="import { AzureADAuthenticator } from &quot;@altea/altea-auth-azuread/client/AzureADAuthenticator&quot;;"/>
 			<RemoveLine Path="eastwind/app/MainPublic.client.tsx" Line="AzureADAuthenticator.registerAzureADAuthenticator(),"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="import { AzureADRoleMappingEntity } from &quot;@altea/altea-auth-azuread/data/AzureAD&quot;;"/>
-			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="overrideImplementedBy(AzureADRoleMappingEntity, a => a.configuration, () => [ApplicationConfigurationEntity]);"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="AzureADRoleMappingEntity.decorateField(a => a.configuration, implementedBy(() => [ApplicationConfigurationEntity]));"/>
 			<RemoveLine Path="eastwind/app/globals/ApplicationConfiguration.data.ts" Line="azureAD: AzureADConfigurationEmbedded | null;"/>
 			<RemoveLine Path="eastwind/app/globals/ApplicationConfiguration.tsx" From="&lt;Tab eventKey=&quot;azureAD&quot;" To="&lt;/Tab>"/>
 			<RemoveLine Path="eastwind/terminal/typeScriptMigrations.ts" Line="azureAD: null,"/>
@@ -423,7 +423,7 @@
 			<RemoveLine Path="eastwind/app/MainPublic.client.tsx" Line="OpenIDClient.startPublic(routes);"/>
 			<RemoveLine Path="eastwind/app/MainPublic.client.tsx" Line="OpenIDAuthenticator.registerOpenIDAuthenticator(),"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="import { OpenIDRoleMappingEntity } from &quot;@altea/altea-auth-openid/data/OpenID&quot;;"/>
-			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="overrideImplementedBy(OpenIDRoleMappingEntity, o => o.configuration, () => [ApplicationConfigurationEntity]);"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="OpenIDRoleMappingEntity.decorateField(o => o.configuration, implementedBy(() => [ApplicationConfigurationEntity]));"/>
 			<RemoveLine Path="eastwind/app/globals/ApplicationConfiguration.data.ts" Line="openID: OpenIDConfigurationEmbedded | null;"/>
 			<RemoveLine Path="eastwind/app/globals/ApplicationConfiguration.data.ts" Line="import { OpenIDConfigurationEmbedded } from &quot;@altea/altea-auth-openid/data/OpenID&quot;;"/>
 			<RemoveLine Path="eastwind/app/starter.server.ts" Line="sb.settings.ignoreFieldRoute(ApplicationConfigurationEntity, a =&gt; a.openID);"/>
@@ -441,7 +441,7 @@
 			<RemoveLine Path="eastwind/app/MainPublic.client.tsx" Line="import { WindowsADAuthenticator } from &quot;@altea/altea-auth-windowsad/client/WindowsADAuthenticator&quot;;"/>
 			<RemoveLine Path="eastwind/app/MainPublic.client.tsx" From="// Windows integrated authentication is the exception" To="WindowsADAuthenticator.registerWindowsAuthenticator();"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="import { WindowsADRoleMappingEntity } from &quot;@altea/altea-auth-windowsad/data/WindowsAD&quot;;"/>
-			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="overrideImplementedBy(WindowsADRoleMappingEntity, w => w.configuration, () => [ApplicationConfigurationEntity]);"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="WindowsADRoleMappingEntity.decorateField(w => w.configuration, implementedBy(() => [ApplicationConfigurationEntity]));"/>
 			<RemoveLine Path="eastwind/app/globals/ApplicationConfiguration.data.ts" Line="windowsAD: WindowsADConfigurationEmbedded | null;"/>
 			<RemoveLine Path="eastwind/app/globals/ApplicationConfiguration.data.ts" Line="import { WindowsADConfigurationEmbedded } from &quot;@altea/altea-auth-windowsad/data/WindowsAD&quot;;"/>
 			<RemoveLine Path="eastwind/app/starter.server.ts" Line="sb.settings.ignoreFieldRoute(ApplicationConfigurationEntity, a =&gt; a.windowsAD);"/>
@@ -576,8 +576,8 @@
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="import { DashboardEntity } from &quot;@altea/altea-dashboard/data/Dashboard&quot;;"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="import { CachedQueryEntity_UserAsset } from &quot;@altea/altea-dashboard/data/CachedQuery&quot;;"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="import { TextPartEntity, ImagePartEntity, SeparatorPartEntity, HealthCheckPartEntity, CustomPartEntity, ToolbarMenuPartEntity } from &quot;@altea/altea-dashboard/data/Parts&quot;;"/>
-			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" From="overrideImplementedBy(CachedQueryEntity_UserAsset" To="overrideImplementedBy(CachedQueryEntity_UserAsset"/>
-			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" From="overrideImplementedBy(DashboardEntity_Part, d => d.content, () => [" To="]);"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" From="CachedQueryEntity_UserAsset.decorateField(" To="CachedQueryEntity_UserAsset.decorateField("/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" From="DashboardEntity_Part.decorateField(d => d.content, implementedBy(() => [" To="]));"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="DashboardEntity,"/>
 			<!-- Home already tolerates the module being absent: it reaches DashboardClient through a dynamic
 			     import and falls back to the hero panel. Only the import line has to go. -->
@@ -598,7 +598,7 @@
 			<RemoveLine Path="eastwind/app/MainAdmin.client.ts" Line="import { ToolbarClient } from &quot;@altea/altea-toolbar/client/ToolbarClient&quot;;"/>
 			<RemoveLine Path="eastwind/app/MainAdmin.client.ts" Line="ToolbarClient.start(cb);"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="import { ToolbarElementBaseEntity, ToolbarEntity, ToolbarMenuEntity, ToolbarSwitcherEntity } from &quot;@altea/altea-toolbar/data/Toolbar&quot;;"/>
-			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" From="overrideImplementedBy(ToolbarElementBaseEntity, t => t.content, () => [" To="]);"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" From="ToolbarElementBaseEntity.decorateField(t => t.content, implementedBy(() => [" To="]));"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="ToolbarMenuPartEntity,"/>
 			<!-- The Layout's SIDEBAR is the toolbar renderer; with no toolbar the page is just the navbar
 			     plus <Outlet/>. This span is the one place a wizard has to look at the result by hand. -->
@@ -643,9 +643,9 @@
 			<RemoveLine Path="eastwind/app/MainAdmin.client.ts" Line="ProcessClient.start(cb);"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" From="import { ProcessEntity, ProcessExceptionLineEntity }" To="import { PackageEntity, PackageOperationEntity, PackageLineEntity }"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="import { ProcessSchedulerBridgeOverrides } from &quot;@altea/altea-processes/data/ProcessSchedulerBridge&quot;;"/>
-			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" From="overrideImplementedBy(ProcessEntity, p => p.data, () => [" To="overrideImplementedBy(ProcessExceptionLineEntity, l => l.line, () => [PackageLineEntity]);"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" From="ProcessEntity.decorateField(p => p.data, implementedBy(() => [" To="ProcessExceptionLineEntity.decorateField(l => l.line, implementedBy(() => [PackageLineEntity]));"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" From="ProcessSchedulerBridgeOverrides.overrideTaskImplementations([" To="]);"/>
-			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="overrideImplementedBy(ProcessEntity, p =&gt; p.user, () =&gt; [UserEntity]);"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="ProcessEntity.decorateField(p =&gt; p.user, implementedBy(() =&gt; [UserEntity]));"/>
 			<RemoveLine Path="eastwind/terminal/UserAssets.xml" Line="&lt;ToolbarElement Type=&quot;Item&quot; Label=&quot;Processes Panel&quot; IconName=&quot;fas fa-cogs&quot; IconColor=&quot;#9b6bcc&quot; Content=&quot;ProcessPermission.ViewProcessPanel&quot; Url=&quot;~/processes/view&quot; />"/>
 		</Module>
 
@@ -659,8 +659,8 @@
 			<RemoveLine Path="eastwind/app/MainAdmin.client.ts" Line="import { SchedulerClient } from &quot;@altea/altea-scheduler/client/SchedulerClient&quot;;"/>
 			<RemoveLine Path="eastwind/app/MainAdmin.client.ts" Line="SchedulerClient.start(cb);"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="import { SimpleTaskSymbol, ScheduledTaskEntity, ScheduledTaskLogEntity } from &quot;@altea/altea-scheduler/data/Scheduler&quot;;"/>
-			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="overrideImplementedBy(ScheduledTaskEntity, s =&gt; s.user, () =&gt; [UserEntity]);"/>
-			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="overrideImplementedBy(ScheduledTaskLogEntity, s =&gt; s.user, () =&gt; [UserEntity]);"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="ScheduledTaskEntity.decorateField(s =&gt; s.user, implementedBy(() =&gt; [UserEntity]));"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="ScheduledTaskLogEntity.decorateField(s =&gt; s.user, implementedBy(() =&gt; [UserEntity]));"/>
 			<RemoveLine Path="eastwind/terminal/UserAssets.xml" Line="&lt;ToolbarElement Type=&quot;Item&quot; Label=&quot;Scheduler Panel&quot; IconName=&quot;fas fa-clock&quot; IconColor=&quot;#9b6bcc&quot; Content=&quot;SchedulerPermission.ViewSchedulerPanel&quot; Url=&quot;~/scheduler/view&quot; />"/>
 		</Module>
 
@@ -691,10 +691,10 @@
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="MixinDeclarations.register(EmailMessageEntity, EmailReceptionMixin);"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="MixinDeclarations.register(EmailMessageEntity, EmailMessagePackageMixin);"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="EmailPackageEntity,"/>
-			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" From="overrideImplementedBy(EmailSenderConfigurationEntity, e => e.service, () => [" To="]);"/>
-			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" From="overrideImplementedBy(EmailReceptionConfigurationEntity, e => e.service, () => [" To="]);"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" From="EmailSenderConfigurationEntity.decorateField(e => e.service, implementedBy(() => [" To="]));"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" From="EmailReceptionConfigurationEntity.decorateField(e => e.service, implementedBy(() => [" To="]));"/>
 			<!-- The legacy-only attachment list and its guard: both are this module's. -->
-			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" From="if (legacyMode)//LegacyEmailAttachments" To="overrideImplementedBy(EmailTemplateEntity_Attachment"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" From="if (legacyMode)//LegacyEmailAttachments" To="EmailTemplateEntity_Attachment.decorateField("/>
 			<!-- The mail settings on the configuration row, and the two seeds that fill them. -->
 			<RemoveLine Path="eastwind/app/globals/ApplicationConfiguration.tsx" From="&lt;Tab eventKey=&quot;email&quot;" To="&lt;/Tab>"/>
 			<RemoveLine Path="eastwind/app/globals/GlobalsClient.client.tsx" From="token(a => a.email.sendEmails)," To="token(a => a.email.urlLeft),"/>
@@ -776,9 +776,10 @@
 			<RemoveLine Path="eastwind/app/MainAdmin.client.ts" Line="import { AlertsClient } from &quot;@altea/altea-alert/client/AlertsClient&quot;;"/>
 			<RemoveLine Path="eastwind/app/MainAdmin.client.ts" From="// The navbar BELL is a component the app places itself" To="AlertsClient.start(cb);"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="import { AlertEntity, SendNotificationEmailTaskEntity } from &quot;@altea/altea-alert/data/Alert&quot;;"/>
-			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="overrideImplementedBy(AlertEntity, a => a.createdBy, () => [UserEntity]);"/>
-			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="overrideImplementedBy(AlertEntity, a => a.recipient, () => [UserEntity]);"/>
-			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="overrideImplementedBy(AlertEntity, a => a.attendedBy, () => [UserEntity]);"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="AlertEntity.decorateField(a => a.createdBy, implementedBy(() => [UserEntity]));"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="AlertEntity.decorateField(a => a.recipient, implementedBy(() => [UserEntity]));"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="AlertEntity.decorateField(a => a.attendedBy, implementedBy(() => [UserEntity]));"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="SendNotificationEmailTaskEntity,"/>
 			<RemoveLine Path="eastwind/app/Layout.tsx" Line="const AlertDropdown = React.lazy(() => import(&quot;@altea/altea-alert/client/AlertDropdown&quot;));"/>
 			<RemoveLine Path="eastwind/app/Layout.tsx" From="{/* The alerts BELL" To="&lt;AlertDropdown />&lt;/React.Suspense>}"/>
 		</Module>
@@ -790,7 +791,7 @@
 			<RemoveLine Path="eastwind/app/MainAdmin.client.ts" Line="import { NotesClient } from &quot;@altea/altea-notes/client/NotesClient&quot;;"/>
 			<RemoveLine Path="eastwind/app/MainAdmin.client.ts" Line="NotesClient.start(cb);"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="import { NoteEntity } from &quot;@altea/altea-notes/data/Notes&quot;;"/>
-			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="overrideImplementedBy(NoteEntity, n => n.createdBy, () => [UserEntity]);"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="NoteEntity.decorateField(n => n.createdBy, implementedBy(() => [UserEntity]));"/>
 		</Module>
 
 		<Module Name="ConcurrentUser" DependsOn="Auth">
@@ -860,7 +861,7 @@
 			<RemoveLine Path="eastwind/app/MainAdmin.client.ts" Line="import { ViewLogClient } from &quot;@altea/altea-view-log/client/ViewLogClient&quot;;"/>
 			<RemoveLine Path="eastwind/app/MainAdmin.client.ts" From="// LAST of the log modules" To="ViewLogClient.start(cb);"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="import { ViewLogEntity } from &quot;@altea/altea-view-log/data/ViewLog&quot;;"/>
-			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="overrideImplementedBy(ViewLogEntity, v => v.user, () => [UserEntity]);"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="ViewLogEntity.decorateField(v => v.user, implementedBy(() => [UserEntity]));"/>
 			<RemoveLine Path="eastwind/terminal/UserAssets.xml" Line="&lt;ToolbarElement Type=&quot;Item&quot; Content=&quot;ViewLog&quot; />"/>
 		</Module>
 
@@ -896,7 +897,7 @@
 			<RemoveLine Path="eastwind/app/MainAdmin.client.ts" Line="import { RestApiKeyClient } from &quot;@altea/altea-rest/client/RestApiKeyClient&quot;;"/>
 			<RemoveLine Path="eastwind/app/MainAdmin.client.ts" From="// `registerAuthenticator` is what lets `?apiKey=…`" To="RestApiKeyClient.registerAuthenticator();//Rest"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="import { RestLogEntity } from &quot;@altea/altea-rest/data/Rest&quot;;"/>
-			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="overrideImplementedBy(RestLogEntity, r => r.user, () => [UserEntity]);"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="RestLogEntity.decorateField(r => r.user, implementedBy(() => [UserEntity]));"/>
 			<RemoveFiles DependsOn="ExampleEntities" Path="eastwind/app/publicApi/CatalogApi.server.ts"/>
 			<RemoveLine DependsOn="ExampleEntities" Path="eastwind/app/starter.server.ts" Line="import { CatalogApi } from &quot;./publicApi/CatalogApi.server&quot;;"/>
 			<RemoveLine DependsOn="ExampleEntities" Path="eastwind/app/starter.server.ts" Line="CatalogApi.start(sb.webBuilder);"/>
@@ -975,8 +976,8 @@
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="import { NeuralNetworkSettingsEntity } from &quot;@altea/altea-machine-learning/data/NeuralNetworkSettings&quot;;"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="AutoconfigureNeuralNetworkEntity,"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="PredictorEntity,"/>
-			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="overrideImplementedBy(PredictorEntity, p => p.user, () => [UserEntity]);"/>
-			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="overrideImplementedBy(PredictorEntity, p => p.algorithmSettings, () => [NeuralNetworkSettingsEntity]);"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="PredictorEntity.decorateField(p => p.user, implementedBy(() => [UserEntity]));"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="PredictorEntity.decorateField(p => p.algorithmSettings, implementedBy(() => [NeuralNetworkSettingsEntity]));"/>
 			
 		</Module>
 
@@ -1020,8 +1021,8 @@
 		<Module Name="Dynamic" DependsOn="Eval" optional="true">
 			<RemovePackageReference Name="@altea/altea-dynamic"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="import { DynamicSqlMigrationEntity } from &quot;@altea/altea-dynamic/data/DynamicSqlMigration&quot;;"/>
-			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="overrideImplementedBy(DynamicSqlMigrationEntity, d => d.createdBy, () => [UserEntity]);"/>
-			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="overrideImplementedBy(DynamicSqlMigrationEntity, d => d.executedBy, () => [UserEntity]);"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="DynamicSqlMigrationEntity.decorateField(d => d.createdBy, implementedBy(() => [UserEntity]));"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="DynamicSqlMigrationEntity.decorateField(d => d.executedBy, implementedBy(() => [UserEntity]));"/>
 			<RemovePackageReference Name="@altea/altea-isolation"/>
 			<RemoveLine Path="eastwind/app/starter.server.ts" Line="import { DynamicLogic } from &quot;@altea/altea-dynamic/server/DynamicLogic&quot;;"/>
 			<RemoveLine Path="eastwind/app/starter.server.ts" Line="import { DynamicCodeCompiler } from &quot;@altea/altea-dynamic/server/DynamicCodeCompiler&quot;;"/>
@@ -1055,7 +1056,7 @@
 			<RemoveLine Path="eastwind/app/globals/ApplicationConfiguration.data.ts" Line="workflow: WorkflowConfigurationEmbedded;"/>
 			<RemoveLine Path="eastwind/app/globals/ApplicationConfiguration.data.ts" Line="import { WorkflowConfigurationEmbedded } from &quot;@altea/altea-workflow/data/Workflow&quot;;"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="import { CaseTagEntity } from &quot;@altea/altea-workflow/data/Case&quot;;"/>
-			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="overrideImplementedBy(CaseTagEntity, c => c.createdBy, () => [UserEntity]);"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="CaseTagEntity.decorateField(c => c.createdBy, implementedBy(() => [UserEntity]));"/>
 			<RemoveLine Path="eastwind/app/globals/ApplicationConfiguration.tsx" From="&lt;Tab eventKey=&quot;workflow&quot;" To="&lt;/Tab>"/>
 			<RemoveLine Path="eastwind/terminal/typeScriptMigrations.ts" Line="import { WorkflowConfigurationEmbedded } from &quot;@altea/altea-workflow/data/Workflow&quot;;"/>
 			<RemoveLine Path="eastwind/terminal/typeScriptMigrations.ts" From="workflow: WorkflowConfigurationEmbedded.create({" To="}),"/>
@@ -1117,7 +1118,7 @@
 			<RemoveLine Path="eastwind/app/Layout.tsx" Line="const ChangeLogViewer = React.lazy(() => import(&quot;@altea/altea/client/Basics/ChangeLogViewer&quot;));"/>
 			<RemoveLine Path="eastwind/app/Layout.tsx" From="The change log: what changed in" To="&lt;ChangeLogViewer />&lt;/React.Suspense>}"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="import { ChangeLogViewLogEntity } from &quot;@altea/altea/data/changeLog&quot;;"/>
-			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="overrideImplementedBy(ChangeLogViewLogEntity, c => c.user, () => [UserEntity]);"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="ChangeLogViewLogEntity.decorateField(c => c.user, implementedBy(() => [UserEntity]));"/>
 		</Module>
 
 		<Module Name="Translation">
@@ -1191,7 +1192,7 @@
 
 			<!-- ==== Layout.tsx ==== -->
 			<RemoveLine Path="eastwind/app/Layout.tsx" Line="import { currentMode } from &quot;./eastwindMode.data&quot;;"/>
-			<RemoveSpanInLines Path="eastwind/app/Layout.tsx" Span="!currentMode().legacyMode &amp;&amp; "/>
+			<RemoveSpanInLines Path="eastwind/app/Layout.tsx" Span=" &amp;&amp; !currentMode().legacyMode"/>
 
 			<!-- ==== entityOverrides.data.ts ==== -->
 			<!-- Five single-statement guards: dropping the "if" line leaves the statement unconditional. -->
@@ -1200,7 +1201,7 @@
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="import { useLegacyWordNames } from &quot;@altea/altea-office-template/data/OfficeTemplate&quot;;"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="import { setLegacyPropertyPaths } from &quot;@altea/altea/data/propertyRoute&quot;;"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" From="if (legacyMode) {" To="}//LegacySymbolNames"/>
-			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" From="if (legacyMode)//LegacyEmailAttachments" To="overrideImplementedBy(EmailTemplateEntity_Attachment"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" From="if (legacyMode)//LegacyEmailAttachments" To="EmailTemplateEntity_Attachment.decorateField("/>
 			<ReplaceSpanInLines Path="eastwind/app/entityOverrides.data.ts" Span="start(options?: { legacyMode?: boolean }): void {" With="start(): void {"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="const legacyMode = options?.legacyMode === true;"/>
 			<ReplaceSpanInLines Path="eastwind/app/entityOverrides.data.ts" Span="...(legacyMode ? [] : [ExchangeWebServiceEmailServiceEntity])," With="ExchangeWebServiceEmailServiceEntity,"/>

@@ -138,7 +138,7 @@ describe.skipIf(!hasDb)("Eval", () => {
             const condition = WorkflowConditionEntity.create({
                 name: "eval-test-" + Math.random().toString(36).slice(2, 8),
                 mainEntityType: typeEntity,
-                eval: WorkflowConditionEval.create({ script }),
+                eval: WorkflowConditionEval.create({ scriptTS: script }),
             });
             // What `saver` does before it checks anything: BINDING is what gives the eval its owner, and
             // so the main entity type its generated signature names.
