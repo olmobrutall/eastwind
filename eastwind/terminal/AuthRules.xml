@@ -5,6 +5,7 @@
     <Role Name="Standard user" Contains=""/>
     <Role Name="Super user" MergeStrategy="Intersection" Contains=""/>
     <Role Name="Advanced user" Contains="Standard user"/>
+    <Role Name="Customer App" Contains="" Description="Only for AppGrants: the orders and the customer of the Grant's customer, and the product catalog"/>
   </Roles>
   <Operations/>
   <Permissions>
@@ -19,6 +20,11 @@
       <Permission Resource="OmniboxPermission.ViewOmnibox" Allowed="True"/>
       <Permission Resource="UserAssetPermission.UserAssetsToXML" Allowed="True"/>
       <Permission Resource="UserQueryPermission.ViewUserQuery" Allowed="True"/>
+    </Role>
+    <Role Name="Customer App"><!--permissions-->
+      <Permission Resource="BasicPermission.AutomaticUpgradeOfOperations" Allowed="True"/>
+      <Permission Resource="BasicPermission.AutomaticUpgradeOfProperties" Allowed="True"/>
+      <Permission Resource="BasicPermission.AutomaticUpgradeOfQueries" Allowed="True"/>
     </Role>
   </Permissions>
   <Properties>
@@ -59,6 +65,7 @@
     <Role Name="Standard user">
       <Type Resource="Alert" Allowed="Write"/>
       <Type Resource="AlertType" Allowed="Read"/>
+      <Type Resource="App" Allowed="Read"/>
       <Type Resource="Case" Allowed="Write"/>
       <Type Resource="CaseActivity" Allowed="Write"/>
       <Type Resource="CaseActivityExecutedTimer" Allowed="Write"/>
@@ -74,6 +81,9 @@
       </Type>
       <Type Resource="Employee" Allowed="Read"/>
       <Type Resource="FileType" Allowed="Read"/>
+      <Type Resource="Grant" Allowed="None">
+        <Condition Name="EastwindTypeCondition.UserEntities" Allowed="Write"/>
+      </Type>
       <Type Resource="Note" Allowed="Write"/>
       <Type Resource="NoteType" Allowed="Read"/>
       <Type Resource="Order" Allowed="Write"/>
@@ -119,6 +129,20 @@
       <Type Resource="Territory" Allowed="Write"/>
       <Type Resource="Toolbar" Allowed="Write"/>
       <Type Resource="ToolbarMenu" Allowed="Write"/>
+    </Role>
+    <Role Name="Customer App"><!--types-->
+      <Type Resource="Category" Allowed="Read"/>
+      <Type Resource="Company" Allowed="None">
+        <Condition Name="EastwindTypeCondition.CurrentCustomer" Allowed="Read"/>
+      </Type>
+      <Type Resource="Order" Allowed="None">
+        <Condition Name="EastwindTypeCondition.CurrentCustomer" Allowed="Write"/>
+      </Type>
+      <Type Resource="Person" Allowed="None">
+        <Condition Name="EastwindTypeCondition.CurrentCustomer" Allowed="Read"/>
+      </Type>
+      <Type Resource="Product" Allowed="Read"/>
+      <Type Resource="Shipper" Allowed="Read"/>
     </Role>
   </Types>
 </Auth>

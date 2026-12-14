@@ -191,3 +191,8 @@ not source this application ships. The one-off data migrations that converted a 
     `@part` collection is keyed by ONE back reference — three directories sharing one row type on one owner
     would read each other's rows — hence `BaseADConfigurationEmbedded.roleMappings()`, the accessor the
     shared ADAuthorizer reads.
+- **App Grants: the Grant's customer is a claim, not a read of `AppGrantsLogic.CurrentGrant`.** Southwind's
+  `CurrentCustomer` condition reads the current Grant synchronously; altea's lazies are async, so
+  `EastwindGrantInfo.fillClaims` puts the Grant's customer in the delegated token (`GrantCustomer`) and
+  `EastwindGrantMixin.currentCustomer()` reads it, as `EmployeeEntity.current()` does. A changed Grant reaches an
+  App at its next token refresh, as its role already did.

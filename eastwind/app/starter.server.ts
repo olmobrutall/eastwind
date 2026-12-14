@@ -19,6 +19,7 @@ import { ShippersLogic } from "./shippers/ShipperLogic.server";
 import { CustomersLogic } from "./customers/CustomerLogic.server";
 import { OrdersLogic } from "./orders/OrderLogic.server";
 import { OrderEntity } from "./orders/Order.data";
+import { EastwindAppGrantsLogic } from "./appGrants/AppGrantsLogic.server";
 import { ProductPredictorPublication } from "./products/Product.data";
 import { EmployeeEntity } from "./employees/Employee.data";
 import { CustomerEntity, PersonEntity, CompanyEntity } from "./customers/Customer.data";
@@ -555,6 +556,10 @@ export namespace Starter {
         // legacy database holds the row).
         TypeConditionLogic.registerCompile(EastwindTypeCondition.CurrentEmployee, OrderEntity,
             o => o.employee.is(EmployeeEntity.current()));
+
+        // Apps acting on behalf of users, with eastwind as their OAuth server; each Grant may limit the App to a
+        // role and / or a customer (EastwindTypeCondition.CurrentCustomer). http only outside production.
+        EastwindAppGrantsLogic.start(sb, { allowHttp: process.env["NODE_ENV"] !== "production" });//AppGrants
 
         // ORDER as a workflow case main entity (orders/OrderWorkflow.server.ts) — a legacy database declares
         // none, so nothing could run through its workflow module.

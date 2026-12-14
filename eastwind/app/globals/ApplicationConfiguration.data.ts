@@ -122,6 +122,8 @@ export namespace EastwindTypeCondition {
     export const RoleEntities: TypeConditionSymbol = init();
     /** The order is handled by the employee behind the current login. */
     export const CurrentEmployee: TypeConditionSymbol = init();
+    /** The customer the current App Grant is limited to (everything when not acting through an App, or none is set). */
+    export const CurrentCustomer: TypeConditionSymbol = init();//AppGrants
     /** A @altea/altea-whats-new item that is PUBLISHED — what an ordinary user may see of the news. */
     export const PublishedNews: TypeConditionSymbol = init();
 }

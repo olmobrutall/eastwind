@@ -170,6 +170,18 @@ importers:
         specifier: workspace:*
         version: link:../quote-transformer
 
+  altea/altea-auth-app-grants:
+    dependencies:
+      '@altea/altea':
+        specifier: workspace:*
+        version: link:../altea
+      '@altea/altea-auth':
+        specifier: workspace:*
+        version: link:../altea-auth
+      quote-transformer:
+        specifier: workspace:*
+        version: link:../quote-transformer
+
   altea/altea-auth-azuread:
     dependencies:
       '@altea/altea':
@@ -1201,6 +1213,9 @@ importers:
       '@altea/altea-auth':
         specifier: workspace:*
         version: link:../altea/altea-auth
+      '@altea/altea-auth-app-grants':
+        specifier: workspace:*
+        version: link:../altea/altea-auth-app-grants
       '@altea/altea-auth-azuread':
         specifier: workspace:*
         version: link:../altea/altea-auth-azuread

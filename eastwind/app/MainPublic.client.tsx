@@ -19,6 +19,7 @@ import { AuthClient } from "@altea/altea-auth/client/AuthClient";
 import { VisualTipClient } from "@altea/altea/client/Basics/VisualTipClient";
 import { ResetPasswordClient } from "@altea/altea-auth-reset-password/client/ResetPasswordClient";
 import { OpenIDClient } from "@altea/altea-auth-openid/client/OpenIDClient";
+import { AppGrantsClient } from "@altea/altea-auth-app-grants/client/AppGrantsClient";
 import { OpenIDAuthenticator } from "@altea/altea-auth-openid/client/OpenIDAuthenticator";
 import { AzureADAuthenticator } from "@altea/altea-auth-azuread/client/AzureADAuthenticator";
 import { WindowsADAuthenticator } from "@altea/altea-auth-windowsad/client/WindowsADAuthenticator";
@@ -78,6 +79,9 @@ async function reload(): Promise<void> {
     // The reset-password pages and the OpenID callback route — PUBLIC for the obvious reason.
     ResetPasswordClient.startPublic(routes);
     OpenIDClient.startPublic(routes);
+
+    // The App Grants consent page: reached by a redirect from /api/connect/authorize, before the user has signed in.
+    AppGrantsClient.startPublic(routes);//AppGrants
 
     // The anonymous user is excluded explicitly: with the server's anonymous user configured, a session
     // could be authenticated AS it, and such a session is not an admin session.

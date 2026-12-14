@@ -1111,6 +1111,36 @@
 		  last read it" row. Removing it leaves each module's own Changelog in place, unread.
 		-->
 		<!--
+		  App Grants: external Apps (CLIs, MCP clients, web apps) acting on behalf of a user, with eastwind as their
+		  OAuth server. Each Grant may limit its App to a role and / or a customer (EastwindTypeCondition.CurrentCustomer,
+		  used by the "Customer App" role). Optional: most applications have no external Apps.
+		-->
+		<Module Name="AppGrants" DependsOn="Auth,ExampleEntities" optional="true">
+			<RemovePackageReference Name="@altea/altea-auth-app-grants"/>
+			<RemoveFiles Path="eastwind/app/appGrants"/>
+			<RemoveLine Path="eastwind/app/starter.server.ts" Line="import { EastwindAppGrantsLogic } from &quot;./appGrants/AppGrantsLogic.server&quot;;"/>
+			<RemoveLine Path="eastwind/app/starter.server.ts" From="// Apps acting on behalf of users, with eastwind as their OAuth server" To="EastwindAppGrantsLogic.start(sb, { allowHttp: process.env[&quot;NODE_ENV&quot;] !== &quot;production&quot; });//AppGrants"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="import { GrantEntity, GrantMixin } from &quot;@altea/altea-auth-app-grants/data/AppGrants&quot;;"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="import { EastwindGrantMixin } from &quot;./appGrants/AppGrants.data&quot;;"/>
+			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Contains="//AppGrants"/>
+			<RemoveLine Path="eastwind/app/globals/ApplicationConfiguration.data.ts" From="/** The customer the current App Grant is limited to" To="export const CurrentCustomer: TypeConditionSymbol = init();//AppGrants"/>
+			<RemoveLine Path="eastwind/app/MainPublic.client.tsx" Line="import { AppGrantsClient } from &quot;@altea/altea-auth-app-grants/client/AppGrantsClient&quot;;"/>
+			<RemoveLine Path="eastwind/app/MainPublic.client.tsx" From="// The App Grants consent page" To="AppGrantsClient.startPublic(routes);//AppGrants"/>
+			<RemoveLine Path="eastwind/app/MainAdmin.client.ts" Line="import { EastwindAppGrantsClient } from &quot;./appGrants/AppGrantsClient.client&quot;;"/>
+			<RemoveLine Path="eastwind/app/MainAdmin.client.ts" From="// Apps acting on behalf of users: the App and Grant views" To="EastwindAppGrantsClient.start(cb);//AppGrants"/>
+			<RemoveLine Path="eastwind/app/globals/GlobalsClient.client.tsx" Line="import SearchValueLine from &quot;@altea/altea/client/SearchControl/SearchValueLine&quot;;"/>
+			<RemoveLine Path="eastwind/app/globals/GlobalsClient.client.tsx" Line="import { GrantEntity, GrantState } from &quot;@altea/altea-auth-app-grants/data/AppGrants&quot;;"/>
+			<RemoveLine Path="eastwind/app/globals/GlobalsClient.client.tsx" From="// The user&apos;s Grants (the active ones by default), as Southwind. AppGrants" To="}))} />]),//AppGrants"/>
+			<RemoveSpanInLines Path="eastwind/app/globals/GlobalsClient.client.tsx" Span=" (plus the user&apos;s App Grants)"/>
+			<RemoveLine Path="eastwind/terminal/AuthRules.xml" Contains="&lt;Role Name=&quot;Customer App&quot; Contains="/>
+			<RemoveLine Path="eastwind/terminal/AuthRules.xml" From="&lt;Role Name=&quot;Customer App&quot;>&lt;!--permissions-->" To="&lt;/Role>"/>
+			<RemoveLine Path="eastwind/terminal/AuthRules.xml" From="&lt;Role Name=&quot;Customer App&quot;>&lt;!--types-->" To="&lt;/Role>"/>
+			<RemoveLine Path="eastwind/terminal/AuthRules.xml" Line="&lt;Type Resource=&quot;App&quot; Allowed=&quot;Read&quot;/>"/>
+			<RemoveLine Path="eastwind/terminal/AuthRules.xml" From="&lt;Type Resource=&quot;Grant&quot; Allowed=&quot;None&quot;>" To="&lt;/Type>"/>
+			<RemoveFiles Path="eastwind/samples/Kundenradar"/>
+		</Module>
+
+		<!--
 		  The navbar PALETTE picker: any of the 26 bootswatch themes, loaded from their CDN. A demo
 		  affordance rather than an application feature — a real deployment bakes its own theme into the
 		  bootstrap import in main.client.ts — so it is optional and a fresh clone drops it. The

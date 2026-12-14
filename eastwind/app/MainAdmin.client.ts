@@ -8,6 +8,7 @@ import { CustomersClient } from "./customers/CustomerClient.client";
 import { OrdersClient } from "./orders/OrderClient.client";
 import { GlobalsClient } from "./globals/GlobalsClient.client";
 import { AuthAdminClient } from "@altea/altea-auth/client/admin/AuthAdminClient";
+import { EastwindAppGrantsClient } from "./appGrants/AppGrantsClient.client";
 import { ChangeLogClient } from "@altea/altea/client/Basics/ChangeLogClient";
 import { ActiveDirectoryClient } from "@altea/altea-auth/client/admin/ActiveDirectoryClient";
 import { AzureADClient } from "@altea/altea-auth-azuread/client/AzureADClient";
@@ -105,6 +106,9 @@ export function startFull(routes: RouteObject[], legacyMode = false): void {
     // The User/Role admin views + rule-pack admin. The PUBLIC auth routes (login / change password) are
     // registered by AuthClient.startPublic in MainPublic — they must work without this bundle.
     AuthAdminClient.start(cb, { types: true, permissions: true, operations: true, queries: true, properties: true });
+
+    // Apps acting on behalf of users: the App and Grant views, with eastwind's role / customer limits on the Grant.
+    EastwindAppGrantsClient.start(cb);//AppGrants
 
     // "Invite a user from the directory": gates itself on ActiveDirectoryPermission.InviteUsersFromAD,
     // which no role holds by default.

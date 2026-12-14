@@ -20,6 +20,8 @@ import { OperationLogEntity } from "@altea/altea/data/operationLog";
 import { BigStringEmbedded } from "@altea/altea/data/bigString";
 import { UserEntity } from "@altea/altea-auth/data/User";
 import { MixinDeclarations } from "@altea/altea/data/mixinDeclarations";
+import { GrantEntity, GrantMixin } from "@altea/altea-auth-app-grants/data/AppGrants";
+import { EastwindGrantMixin } from "./appGrants/AppGrants.data";
 import { UserWithClaims } from "@altea/altea/data/security";
 import { SimpleTaskSymbol, ScheduledTaskEntity, ScheduledTaskLogEntity } from "@altea/altea-scheduler/data/Scheduler";
 import { AlertEntity, SendNotificationEmailTaskEntity } from "@altea/altea-alert/data/Alert";
@@ -73,6 +75,8 @@ export namespace EntityOverrides {
             MixinDeclarations.register(EmailMessageEntity, EmailReceptionMixin);
         MixinDeclarations.register(EmailMessageEntity, EmailMessagePackageMixin);
         MixinDeclarations.register(OperationLogEntity, DiffLogMixin);
+        MixinDeclarations.register(OperationLogEntity, GrantMixin);//AppGrants
+        MixinDeclarations.register(GrantEntity, EastwindGrantMixin);//AppGrants
         MixinDeclarations.register(BigStringEmbedded, BigStringMixin);
         if (!legacyMode)//DynamicIsolationMixin
             MixinDeclarations.register(DynamicTypeEntity, DynamicIsolationMixin);
