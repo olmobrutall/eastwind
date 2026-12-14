@@ -4,3 +4,4 @@ Upgrade_20261103_AsyncServerClaims
 Upgrade_20261109_DecorateField
 Upgrade_20261201_AlteaOwnsSharedDependencies
 Upgrade_20261210_UserStateDormant
+Upgrade_20261211_TrivialMergeStrategy
