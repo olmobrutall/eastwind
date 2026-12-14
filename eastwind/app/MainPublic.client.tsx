@@ -10,7 +10,8 @@ import { far } from "@fortawesome/free-regular-svg-icons";
 import { fab } from "@fortawesome/free-brands-svg-icons";
 import { loadReflectionMetadata } from "@altea/altea/client/ReflectionClient";
 import { CultureClient } from "@altea/altea/client/CultureClient";
-import { SessionSharing, NotifyPendingFilter } from "@altea/altea/client/Services";
+import { SessionSharing, NotifyPendingFilter, VersionFilter } from "@altea/altea/client/Services";
+import { VersionChangedAlert } from "@altea/altea/client/Frames/VersionChangedAlert";
 import Notify from "@altea/altea/client/Frames/Notify";
 import * as AppContext from "@altea/altea/client/AppContext";
 import ErrorModal from "@altea/altea/client/Modals/ErrorModal";
@@ -158,6 +159,9 @@ async function boot(): Promise<void> {
 
     // Route the ajax pending-request count to the Notify host; the <Notify/> host is mounted in Layout.
     NotifyPendingFilter.notifyPendingRequests = pending => Notify.getSingleton()?.notifyPendingRequest(pending);
+
+    // A newer server build answered: Layout's <VersionChangedAlert/> asks the user to reload (as Southwind).
+    VersionFilter.versionHasChanged = () => VersionChangedAlert.forceUpdateSingletone?.();
 
     // Cross-tab session sharing: a NEW tab asks any other open tab for its sessionStorage, so the auth
     // token carries over. Before the auth wiring and before reload, and awaited.

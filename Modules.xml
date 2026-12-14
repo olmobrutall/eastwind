@@ -300,7 +300,8 @@
 			<RemoveLine Path="eastwind/app/MainAdmin.client.ts" Line="import { OmniboxClient } from &quot;@altea/altea-omnibox/client/OmniboxClient&quot;;"/>
 			<RemoveLine Path="eastwind/app/MainAdmin.client.ts" From="// Registers the three result-shape renderers" To="OmniboxClient.start(cb);"/>
 			<RemoveLine Path="eastwind/app/Layout.tsx" Line="const OmniboxAutocomplete = React.lazy(() => import(&quot;@altea/altea-omnibox/client/OmniboxAutocomplete&quot;));"/>
-			<RemoveLine Path="eastwind/app/Layout.tsx" From="{/* The omnibox. Only for a logged-in user" To="&lt;/div>}"/>
+			<RemoveLine Path="eastwind/app/Layout.tsx" Line="import { OmniboxPermission } from &quot;@altea/altea-omnibox/data/OmniboxMessages&quot;;"/>
+			<RemoveLine Path="eastwind/app/Layout.tsx" From="{/* The omnibox. Only for a logged-in user" To="&lt;/React.Suspense>}"/>
 		</Module>
 
 		<Module Name="Map">
@@ -357,7 +358,10 @@
 			<RemoveLine Path="eastwind/app/Home.tsx" Line="const user = AuthClient.currentUser();"/>
 			<RemoveLine Path="eastwind/app/Home.tsx" Line="const ANONYMOUS_USER_NAME = &quot;Anonymous&quot;;"/>
 			<RemoveLine Path="eastwind/app/Layout.tsx" Line="import LoginDropdown from &quot;@altea/altea-auth/client/public/LoginDropdown&quot;;"/>
-			<RemoveLine Path="eastwind/app/Layout.tsx" Line="&lt;LoginDropdown />"/>
+			<RemoveLine Path="eastwind/app/Layout.tsx" From="&lt;LoginDropdown" To="/>{/*LoginDropdown*/}"/>
+			<RemoveLine Path="eastwind/app/Layout.tsx" Line="import { AuthClient } from &quot;@altea/altea-auth/client/AuthClient&quot;;"/>
+			<RemoveSpanInLines Path="eastwind/app/Layout.tsx" Span="AuthClient.isPermissionAuthorized(OmniboxPermission.ViewOmnibox) &amp;&amp; "/>
+			<RemoveSpanInLines Path="eastwind/app/Layout.tsx" Span=", { CultureDropdownMenuItem }"/>
 			<RemoveFiles Path="eastwind/terminal/AuthRules.xml"/>
 			<RemoveLine Path="eastwind/terminal/terminal.ts" Contains=".add(&quot;AR&quot;"/>
 			<!-- The token settings: the configuration member, and the two seeds that fill it. -->
@@ -402,6 +406,7 @@
 			<RemoveLine Path="eastwind/app/MainAdmin.client.ts" From="// `profilePhotos: &quot;cached&quot;` serves avatars" To="AzureADClient.start(cb, { adGroups: true,"/>
 			<RemoveLine Path="eastwind/app/MainPublic.client.tsx" Line="import { AzureADAuthenticator } from &quot;@altea/altea-auth-azuread/client/AzureADAuthenticator&quot;;"/>
 			<RemoveLine Path="eastwind/app/MainPublic.client.tsx" Line="AzureADAuthenticator.registerAzureADAuthenticator(),"/>
+			<RemoveLine Path="eastwind/app/Layout.tsx" Line="changePasswordVisible={AuthClient.getAuthenticationType() != &quot;azureAD&quot;}"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="import { AzureADRoleMappingEntity } from &quot;@altea/altea-auth-azuread/data/AzureAD&quot;;"/>
 			<RemoveLine Path="eastwind/app/entityOverrides.data.ts" Line="AzureADRoleMappingEntity.decorateField(a => a.configuration, implementedBy(() => [ApplicationConfigurationEntity]));"/>
 			<RemoveLine Path="eastwind/app/globals/ApplicationConfiguration.data.ts" Line="azureAD: AzureADConfigurationEmbedded | null;"/>
@@ -605,14 +610,15 @@
 			<RemoveLine Path="eastwind/app/Layout.tsx" Line="import { LayoutMessage } from &quot;@altea/altea-toolbar/data/Toolbar&quot;;"/>
 			<RemoveLine Path="eastwind/app/Layout.tsx" Line="import { SidebarContainer, SidebarToggleItem, type SidebarMode } from &quot;@altea/altea-toolbar/client/SidebarContainer&quot;;"/>
 			<RemoveLine Path="eastwind/app/Layout.tsx" Line="const ToolbarRenderer = React.lazy(() => import(&quot;@altea/altea-toolbar/client/Renderers/ToolbarRenderer&quot;));"/>
-			<RemoveLine Path="eastwind/app/Layout.tsx" From="&lt;SidebarToggleItem" To="&lt;SidebarToggleItem"/>
-			<!-- With no toolbar there is no sidebar: the shell keeps its navbar and renders the page directly. -->
-			<RemoveLine Path="eastwind/app/Layout.tsx" From="// The sidebar mode is kept in localStorage so it survives a reload" To="}//useSidebarMode"/>
-			<RemoveLine Path="eastwind/app/Layout.tsx" Line="const [sidebarMode, setSidebarMode] = useSidebarMode(isMobile);"/>
-			<RemoveLine Path="eastwind/app/Layout.tsx" From="// The sidebar only exists for a logged-in user" To="const showSidebar = AppContext.currentUser != null"/>
-			<ReplaceSpanInLines Path="eastwind/app/Layout.tsx" Span="data-sidebar={showSidebar ? sidebarMode.toLowerCase() : &quot;hidden&quot;}" With="data-sidebar=&quot;hidden&quot;"/>
+			<!-- With no toolbar there is no sidebar: the wordmark stays on the navbar, as it is when logged out. -->
+			<RemoveLine Path="eastwind/app/Layout.tsx" From="const itemStorageKey = &quot;SIDEBAR_MODE&quot;;" To="}, []); //Sidebar"/>
+			<ReplaceSpanInLines Path="eastwind/app/Layout.tsx" Span="!hasUser ? &quot;0 0 0 10px&quot; : sidebarMode == &quot;Wide&quot; ? &quot;10px 25px&quot; : &quot;10px 10px 10px 14px&quot;" With="&quot;0 0 0 10px&quot;"/>
+			<ReplaceSpanInLines Path="eastwind/app/Layout.tsx" Span="hasUser &amp;&amp; sidebarMode == &quot;Narrow&quot; ? &quot;EW&quot; : &quot;eastwind&quot;" With="&quot;eastwind&quot;"/>
 			<RemoveLine Path="eastwind/app/Layout.tsx" From="{/* Skip-link: the first tab stop jumps past the" To="{LayoutMessage.JumpToMainContent.niceToString()}&lt;/a>"/>
-			<RemoveLine Path="eastwind/app/Layout.tsx" From="&lt;SidebarContainer" To=": undefined}>"/>
+			<RemoveLine Path="eastwind/app/Layout.tsx" From="&lt;SidebarContainer" To="undefined}>"/>
+			<RemoveLine Path="eastwind/app/Layout.tsx" From="{hasUser &amp;&amp; &lt;div className=&quot;navbar-nav&quot;>&lt;SidebarToggleItem" To="}} />&lt;/div>}"/>
+			<ReplaceSpanInLines Path="eastwind/app/Layout.tsx" Span="{!hasUser &amp;&amp; renderTitle()}" With="{renderTitle()}"/>
+			<RemoveSpanInLines Path="eastwind/app/Layout.tsx" Span=" context={{ sidebarMode }}"/>
 			<RemoveLine Path="eastwind/app/Layout.tsx" Line="&lt;/SidebarContainer>"/>
 			<!-- Every menu and the side toolbar in UserAssets.xml, one span each. The three menus that belong
 			     to another module go with that module too. -->
@@ -994,6 +1000,13 @@
 			<RemoveLine Path="eastwind/app/MainAdmin.client.ts" From="// The two UI TOOLS are what makes the server-declared" To="ChatbotClient.registerUITool(new GetUIContextUITool());//Agent"/>
 			<RemoveLine Path="eastwind/app/Layout.tsx" Line="const ChatbotButton = React.lazy(() => import(&quot;@altea/altea-agent/client/ChatbotButton&quot;));"/>
 			<RemoveLine Path="eastwind/app/Layout.tsx" From="The chatbot&apos;s floating button" To="&lt;/React.Suspense>}"/>
+			<!-- The navbar's MCP link: it points at this module's /api/mcp, with the user's Rest API key. -->
+			<RemoveLine DependsOn="Rest" Path="eastwind/app/Layout.tsx" Line="import { Nav } from &quot;react-bootstrap&quot;;"/>
+			<RemoveLine DependsOn="Rest" Path="eastwind/app/Layout.tsx" Line="import { LinkButton } from &quot;@altea/altea/client/Basics/LinkButton&quot;;"/>
+			<RemoveLine DependsOn="Rest" Path="eastwind/app/Layout.tsx" Line="import MessageModal from &quot;@altea/altea/client/Modals/MessageModal&quot;;"/>
+			<RemoveLine DependsOn="Rest" Path="eastwind/app/Layout.tsx" Line="import CopyButton from &quot;@altea/altea/client/Components/CopyButton&quot;;"/>
+			<RemoveLine DependsOn="Rest" Path="eastwind/app/Layout.tsx" From="function handleMcpClick(e: React.MouseEvent&lt;any>) {" To="} //MCP"/>
+			<RemoveLine DependsOn="Rest" Path="eastwind/app/Layout.tsx" From="{hasUser &amp;&amp; /*MCP*/&lt;Nav.Item>" To="&lt;/Nav.Item> /*MCP*/}"/>
 			<RemoveLine Path="eastwind/app/globals/ApplicationConfiguration.data.ts" Line="chatbot: ChatbotConfigurationEmbedded;"/>
 			<RemoveLine Path="eastwind/app/globals/ApplicationConfiguration.data.ts" Line="import { AgentSymbol } from &quot;@altea/altea-agent/data/SkillCustomization&quot;;"/>
 			<RemoveLine Path="eastwind/app/globals/ApplicationConfiguration.data.ts" Line="import { ChatbotConfigurationEmbedded } from &quot;@altea/altea-agent/data/LanguageModel&quot;;"/>
