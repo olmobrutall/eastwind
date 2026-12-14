@@ -1,8 +1,8 @@
-// Kundenradar: a tiny App that shows a user's orders per customer, read from eastwind through @altea/altea-auth-app-grants.
+// CustomerRadar: a tiny App that shows a user's orders per customer, read from eastwind through @altea/altea-auth-app-grants.
 // Adapted from Agile360's Projektradar sample. No dependencies, Node 20 or later.
 //
 // An OAuth 2 public client of eastwind (like a CLI or an MCP client): authorization code flow with PKCE, no secret.
-// The user signs in and consents in eastwind; Kundenradar never sees which login method or password was used. On the
+// The user signs in and consents in eastwind; CustomerRadar never sees which login method or password was used. On the
 // consent page the user may limit the App to a role (Customer App) and a customer: then only that customer's orders show.
 //
 // The same sample works against Southwind (the Signum original): EASTWIND_URL=http://localhost/Southwind.Server.
@@ -13,7 +13,7 @@ import crypto from 'node:crypto';
 const PORT = Number(process.env.PORT ?? 9999);
 const SELF = `http://localhost:${PORT}`;
 const EASTWIND = (process.env.EASTWIND_URL ?? 'http://localhost:5173').replace(/\/$/, '');
-const CLIENT_ID = process.env.CLIENT_ID ?? 'kundenradar';
+const CLIENT_ID = process.env.CLIENT_ID ?? 'customer-radar';
 const REDIRECT_URI = `${SELF}/callback`;
 
 const b64url = buf => Buffer.from(buf).toString('base64url');
@@ -99,7 +99,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 
 function page(content, connected) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kundenradar</title><style>
+<title>CustomerRadar</title><style>
 :root{--bg:#f5f6f8;--card:#fff;--ink:#1d2433;--muted:#667085;--line:#e4e7ec;--accent:#0c8599;--no:#c92a2a}
 *{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
 header{background:var(--card);border-bottom:1px solid var(--line);padding:14px 28px;display:flex;align-items:center;gap:12px}
@@ -112,14 +112,14 @@ main{max-width:1060px;margin:0 auto;padding:28px}
 .row{display:flex;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}.row .s{margin-left:auto;color:var(--muted)}
 .error{background:#fff5f5;border:1px solid #ffc9c9;color:var(--no);border-radius:12px;padding:16px;margin-bottom:16px}
 </style></head><body>
-<header><div class="logo">K</div><h1>Kundenradar</h1><div class="status">${connected ? 'Connected to eastwind' : 'Not connected'}</div></header>
+<header><div class="logo">C</div><h1>CustomerRadar</h1><div class="status">${connected ? 'Connected to eastwind' : 'Not connected'}</div></header>
 <main>${content}</main></body></html>`;
 }
 
 function disconnected(error) {
   return page(`${error ? `<div class="error">${esc(error)}</div>` : ''}
 <section class="hero"><h2>What are my customers ordering?</h2>
-<p>Kundenradar shows the orders per customer. The data stays in <b>eastwind</b>; Kundenradar reads it with your consent, never with more rights than yours, and only for the customer you granted.</p>
+<p>CustomerRadar shows the orders per customer. The data stays in <b>eastwind</b>; CustomerRadar reads it with your consent, never with more rights than yours, and only for the customer you granted.</p>
 <a class="btn" id="connect" href="/connect">Connect to eastwind</a></section>`, false);
 }
 
@@ -199,4 +199,4 @@ http.createServer(async (req, res) => {
     console.error(e);
     send(disconnected(`Error: ${e.message}`), 500);
   }
-}).listen(PORT, () => console.log(`Kundenradar on ${SELF}, eastwind at ${EASTWIND}`));
+}).listen(PORT, () => console.log(`CustomerRadar on ${SELF}, eastwind at ${EASTWIND}`));

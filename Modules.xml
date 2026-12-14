@@ -1137,7 +1137,7 @@
 			<RemoveLine Path="eastwind/terminal/AuthRules.xml" From="&lt;Role Name=&quot;Customer App&quot;>&lt;!--types-->" To="&lt;/Role>"/>
 			<RemoveLine Path="eastwind/terminal/AuthRules.xml" Line="&lt;Type Resource=&quot;App&quot; Allowed=&quot;Read&quot;/>"/>
 			<RemoveLine Path="eastwind/terminal/AuthRules.xml" From="&lt;Type Resource=&quot;Grant&quot; Allowed=&quot;None&quot;>" To="&lt;/Type>"/>
-			<RemoveFiles Path="eastwind/samples/Kundenradar"/>
+			<RemoveFiles Path="eastwind/samples/CustomerRadar"/>
 		</Module>
 
 		<!--
